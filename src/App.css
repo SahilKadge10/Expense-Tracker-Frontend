@@ -1,0 +1,183 @@
+/* --- Global Reset & Dashboard Colors --- */
+:root {
+  --bg-color: #121212;         /* Very dark gray/near-black */
+  --card-bg: #1e1e1e;          /* Slightly lighter gray for containers */
+  --text-primary: #ffffff;      /* Pure white for titles */
+  --text-secondary: #b0b0b0;    /* Light gray for content text */
+  --accent-blue: #007bff;       /* Modern blue for main buttons */
+  --accent-red: #dc3545;        /* Bright red for danger/delete buttons */
+  --border-color: #333333;      /* Subtle gray border for modern look */
+  --shadow-main: 0 4px 12px rgba(0, 0, 0, 0.5); /* Deep shadow for cards */
+  --body-padding: 30px;
+}
+
+body {
+  font-family: 'Segoe UI', Inter, sans-serif; /* Clean sans-serif fonts */
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* --- Full Screen Container --- */
+.container {
+  width: calc(100% - (2 * var(--body-padding)));
+  max-width: 1600px; /* Expands much wider for large monitors */
+  margin: 0 auto;
+  padding: var(--body-padding) 0;
+}
+
+h1 {
+  text-align: left; /* Aligned left for modern look */
+  color: var(--text-primary);
+  font-size: 32px;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+
+/* --- Dashboard Grid/Flex Layout --- */
+.dashboard {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px; /* Better modern spacing */
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+/* --- Universal Card Styling (Modern Look) --- */
+.form-section, 
+.chart-section, 
+.list-section {
+  background-color: var(--card-bg);
+  padding: 24px;
+  border-radius: 12px; /* Smooth rounded corners */
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-main);
+  flex: 1; /* Both sections expand equally */
+}
+
+/* Shared titles inside cards */
+h2 {
+  text-align: left;
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+/* --- Form Styling (Dark Theme) --- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, select {
+  padding: 12px;
+  background-color: #2a2a2a; /* Darker input background */
+  color: #fff;
+  border: 1px solid #444; /* Darker borders */
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+button {
+  padding: 12px;
+  background-color: var(--accent-blue);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #0069d9;
+}
+
+/* --- Chart Layout Styling --- */
+.chart-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Align chart title and legend left */
+}
+
+/* PieChart legend text color fix */
+.recharts-legend-item-text {
+  color: var(--text-secondary) !important;
+}
+
+/* --- Expense History Table Styling --- */
+.list-section {
+  width: 100%; /* Table card uses full dashboard width */
+  margin-top: 30px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  padding: 16px; /* Better padding for modern readability */
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+
+th {
+  background-color: transparent; /* No th background for clean look */
+  color: var(--text-primary);
+  font-weight: 600;
+  border-bottom: 2px solid var(--border-color);
+}
+
+td {
+  color: var(--text-secondary);
+}
+
+/* Standard Red for Delete Button */
+.delete-btn {
+  background-color: var(--accent-red);
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.delete-btn:hover {
+  background-color: #bd2130;
+}
+/* --- Total Spending Banner --- */
+.total-spending {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background-color: #252525; /* Slightly lighter than the card for contrast */
+  border-radius: 8px;
+  border-left: 4px solid var(--accent-blue); /* Stylish blue accent line */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.total-spending span {
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.total-spending strong {
+  font-size: 24px;
+  color: var(--text-primary);
+}
